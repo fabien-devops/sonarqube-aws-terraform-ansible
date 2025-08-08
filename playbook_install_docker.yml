@@ -1,0 +1,6 @@
+---
+- name: Install docker and Docker compose
+  hosts: aws_ec2
+  become: true
+  roles:
+    - install_docker

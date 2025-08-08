@@ -1,0 +1,24 @@
+---
+# tasks file for create_user
+- name: Create new user
+  ansible.builtin.user:
+    name: "{{ create_user_username }}"
+    groups: "{{ create_user_user_groups }}"
+    shell: "{{ create_user_usershell }}"
+    password: "{{ user_password_plain | password_hash('sha512') }}"
+
+- name: Create ssh dir
+  ansible.builtin.file:
+    name: "/home/{{ create_user_username }}/.ssh/"
+    state: directory
+    owner: "{{ create_user_username }}"
+    group: "{{ create_user_username }}"
+    mode: '0744'
+
+- name: Add key
+  ansible.builtin.copy:
+    content: "{{ user_ssh_pubkey }}"
+    dest: "/home/{{ create_user_username }}/.ssh/authorized_keys"
+    owner: "{{ create_user_username }}"
+    group: "{{ create_user_username }}"
+    mode: '0600'

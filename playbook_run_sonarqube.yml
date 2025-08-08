@@ -1,0 +1,5 @@
+- name: Deploy SonarQube on EC2
+  hosts: aws_ec2
+  become: true
+  roles:
+    - role: sonarqube

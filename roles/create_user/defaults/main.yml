@@ -1,0 +1,3 @@
+---
+# defaults file for create_user
+create_user_user_groups: users, docker

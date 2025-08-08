@@ -1,0 +1,6 @@
+---
+- name: Create user to ec2 instance
+  hosts: aws_ec2
+  become: true
+  roles:
+    - CreateUser

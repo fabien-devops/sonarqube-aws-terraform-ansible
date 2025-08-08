@@ -1,0 +1,29 @@
+---
+- name: Ensure Docker is installed
+  ansible.builtin.command: docker --version
+  register: docker_check
+  failed_when: docker_check.rc != 0
+  changed_when: false
+
+- name: Create SonarQube volumes
+  community.docker.docker_volume:
+    name: "{{ item.name }}"
+    state: present
+  loop: "{{ sonarqube_volumes }}"
+
+- name: Run SonarQube container
+  community.docker.docker_container:
+    name: "{{ sonarqube_container_name }}"
+    image: "{{ sonarqube_image }}"
+    state: started
+    restart_policy: always
+    published_ports:
+      - "{{ sonarqube_host_port }}:9000"
+    env:
+      SONAR_JDBC_URL: "{{ sonarqube_jdbc_url }}"
+      SONAR_JDBC_USERNAME: "{{ sonarqube_jdbc_username }}"
+      SONAR_JDBC_PASSWORD: "{{ sonarqube_jdbc_password }}"
+    volumes:
+      - "sonarqube_data:/opt/sonarqube/data"
+      - "sonarqube_logs:/opt/sonarqube/logs"
+      - "sonarqube_extensions:/opt/sonarqube/extensions"

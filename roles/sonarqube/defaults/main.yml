@@ -1,0 +1,18 @@
+---
+# defaults file for StartSonarQubeContainer
+
+# SonarQube configuration
+sonarqube_image: "sonarqube:latest"
+sonarqube_container_name: "sonarqube"
+sonarqube_host_port: 9000
+
+# JDBC
+sonarqube_jdbc_url: ""
+sonarqube_jdbc_username: ""
+sonarqube_jdbc_password: ""
+
+# Docker volumes
+sonarqube_volumes:
+  - name: sonarqube_data
+  - name: sonarqube_logs
+  - name: sonarqube_extensions
